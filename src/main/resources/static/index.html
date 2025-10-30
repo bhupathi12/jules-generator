@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recipe App</title>
+</head>
+<body>
+    <h1>Recipe App</h1>
+    <form id="recipe-form">
+        <label for="ingredients">Enter ingredients (comma-separated):</label>
+        <input type="text" id="ingredients" name="ingredients">
+        <button type="submit">Get Recipe</button>
+    </form>
+    <div id="recipe-output"></div>
+
+    <script>
+        document.getElementById('recipe-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const ingredients = document.getElementById('ingredients').value.split(',').map(item => item.trim());
+
+            fetch('/recipe', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ ingredients: ingredients })
+            })
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('recipe-output').innerText = data;
+            });
+        });
+    </script>
+</body>
+</html>
